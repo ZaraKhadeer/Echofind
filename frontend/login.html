@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - EchoFind</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F5F0E6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 450px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 28px;
+            padding: 45px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.04);
+            border: 1px solid #F0EDE6;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo i {
+            font-size: 3rem;
+            color: #D4AF37;
+            margin-bottom: 12px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-family: 'Playfair Display', serif;
+            color: #1C1917;
+            font-weight: 700;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .login-header h2 {
+            font-size: 1.5rem;
+            color: #1C1917;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            color: #8A8A88;
+        }
+
+        .input-group {
+            margin-bottom: 22px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #1C1917;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #D4AF37;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            border: 1px solid #F0EDE6;
+            border-radius: 16px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .input-wrapper input:focus {
+            outline: none;
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .toggle-password {
+            left: auto !important;
+            right: 16px;
+            cursor: pointer;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: #1C1917;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 15px;
+        }
+
+        .btn-login:hover {
+            background: #D4AF37;
+            color: #1C1917;
+            transform: translateY(-2px);
+        }
+
+        /* Google Sign-In Button */
+        .btn-google {
+            width: 100%;
+            padding: 14px;
+            background: white;
+            color: #1C1917;
+            border: 1px solid #F0EDE6;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .btn-google:hover {
+            background: #F5F0E6;
+            transform: translateY(-2px);
+            border-color: #D4AF37;
+        }
+
+        .btn-google i {
+            font-size: 1.2rem;
+            color: #DB4437;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 20px 0;
+            color: #8A8A88;
+            font-size: 0.85rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #F0EDE6;
+        }
+
+        .divider::before {
+            margin-right: 15px;
+        }
+
+        .divider::after {
+            margin-left: 15px;
+        }
+
+        .register-link {
+            text-align: center;
+            color: #8A8A88;
+            margin-top: 20px;
+        }
+
+        .register-link a {
+            color: #D4AF37;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .error-message {
+            color: #DC2626;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.6s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo">
+                <i class="fas fa-search-location"></i>
+                <h1>EchoFind</h1>
+            </div>
+            <div class="login-header">
+                <h2>Welcome Back</h2>
+                <p>Log in to access your dashboard</p>
+            </div>
+            
+            <!-- Google Sign-In Button -->
+            <button id="googleLoginBtn" class="btn-google">
+                <i class="fab fa-google"></i>
+                Continue with Google
+            </button>
+            
+            <div class="divider">or sign in with email</div>
+            
+            <form id="loginForm">
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="loginEmail" placeholder="hello@echofind.com" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                        <i class="fas fa-eye toggle-password"></i>
+                    </div>
+                </div>
+                <div id="errorMessage" class="error-message"></div>
+                <button type="submit" class="btn-login" id="loginBtn">Sign In</button>
+            </form>
+            <div class="register-link">
+                Don't have an account? <a href="register.html">Create account</a>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { 
+            auth,
+            signInWithEmailAndPassword,
+            signInWithPopup,
+            signInWithRedirect,
+            getRedirectResult,
+            googleProvider,
+            db,
+            collection,
+            addDoc,
+            query,
+            where,
+            getDocs,
+            serverTimestamp
+        } from './js/firebase-config.js';
+        
+        // Toggle password visibility
+        document.querySelectorAll('.toggle-password').forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                const input = this.parentElement.querySelector('input');
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    this.classList.remove('fa-eye');
+                    this.classList.add('fa-eye-slash');
+                } else {
+                    input.type = 'password';
+                    this.classList.remove('fa-eye-slash');
+                    this.classList.add('fa-eye');
+                }
+            });
+        });
+
+        // Helper function to create user document in Firestore
+        async function createUserDocument(user, additionalData = {}) {
+            try {
+                // Check if user already exists
+                const usersRef = collection(db, "users");
+                const q = query(usersRef, where("uid", "==", user.uid));
+                const querySnapshot = await getDocs(q);
+                
+                if (!querySnapshot.empty) {
+                    // User already exists
+                    return;
+                }
+                
+                // Create new user document
+                await addDoc(collection(db, "users"), {
+                    uid: user.uid,
+                    name: user.displayName || user.email.split('@')[0],
+                    email: user.email,
+                    phone: additionalData.phone || "",
+                    department: additionalData.department || "",
+                    campus: additionalData.campus || "",
+                    avatar: user.photoURL || null,
+                    itemsReported: 0,
+                    itemsRecovered: 0,
+                    helpScore: 0,
+                    createdAt: serverTimestamp(),
+                    updatedAt: serverTimestamp()
+                });
+            } catch (error) {
+                console.error("Error creating user document:", error);
+            }
+        }
+
+        // Google Sign-In with Popup
+        async function handleGoogleSignIn() {
+            const loginBtn = document.getElementById('googleLoginBtn');
+            const originalText = loginBtn.innerHTML;
+            
+            try {
+                // Show loading state
+                loginBtn.innerHTML = '<span class="loading-spinner"></span> Connecting...';
+                loginBtn.disabled = true;
+                
+                const result = await signInWithPopup(auth, googleProvider);
+                const user = result.user;
+                
+                // Create user document in Firestore
+                await createUserDocument(user);
+                
+                // Redirect to dashboard
+                window.location.href = 'dashboard.html';
+            } catch (error) {
+                console.error("Google Sign-In Error:", error);
+                
+                if (error.code === 'auth/popup-blocked') {
+                    // Fallback to redirect method
+                    await signInWithRedirect(auth, googleProvider);
+                } else {
+                    const errorDiv = document.getElementById('errorMessage');
+                    errorDiv.textContent = 'Google sign-in failed. Please try again.';
+                }
+            } finally {
+                loginBtn.innerHTML = originalText;
+                loginBtn.disabled = false;
+            }
+        }
+
+        // Email/Password Login
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const errorDiv = document.getElementById('errorMessage');
+            const loginBtn = document.getElementById('loginBtn');
+            const originalText = loginBtn.innerHTML;
+            
+            errorDiv.textContent = '';
+            
+            if (!email || !password) {
+                errorDiv.textContent = 'Please enter both email and password';
+                return;
+            }
+            
+            try {
+                // Show loading state
+                loginBtn.innerHTML = '<span class="loading-spinner"></span> Signing in...';
+                loginBtn.disabled = true;
+                
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                window.location.href = 'dashboard.html';
+            } catch (error) {
+                console.error('Login error:', error);
+                switch (error.code) {
+                    case 'auth/user-not-found':
+                        errorDiv.textContent = 'No account found with this email';
+                        break;
+                    case 'auth/wrong-password':
+                        errorDiv.textContent = 'Incorrect password';
+                        break;
+                    case 'auth/invalid-email':
+                        errorDiv.textContent = 'Invalid email address';
+                        break;
+                    case 'auth/too-many-requests':
+                        errorDiv.textContent = 'Too many failed attempts. Please try again later.';
+                        break;
+                    default:
+                        errorDiv.textContent = 'Login failed. Please try again.';
+                }
+            } finally {
+                loginBtn.innerHTML = originalText;
+                loginBtn.disabled = false;
+            }
+        });
+        
+        // Attach Google Sign-In event listener
+        document.getElementById('googleLoginBtn').addEventListener('click', handleGoogleSignIn);
+        
+        // Check if coming from redirect
+        if (window.location.search.includes('redirect')) {
+            getRedirectResult(auth).then(async (result) => {
+                if (result) {
+                    await createUserDocument(result.user);
+                    window.location.href = 'dashboard.html';
+                }
+            }).catch((error) => {
+                console.error("Redirect sign-in error:", error);
+            });
+        }
+    </script>
+</body>
+</html>

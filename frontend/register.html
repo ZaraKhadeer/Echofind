@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - EchoFind</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F5F0E6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 500px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .register-card {
+            background: white;
+            border-radius: 28px;
+            padding: 45px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.04);
+            border: 1px solid #F0EDE6;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo i {
+            font-size: 3rem;
+            color: #D4AF37;
+            margin-bottom: 12px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-family: 'Playfair Display', serif;
+            color: #1C1917;
+            font-weight: 700;
+        }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .register-header h2 {
+            font-size: 1.5rem;
+            color: #1C1917;
+            margin-bottom: 8px;
+        }
+
+        .register-header p {
+            color: #8A8A88;
+        }
+
+        /* Google Sign-Up Button */
+        .btn-google {
+            width: 100%;
+            padding: 14px;
+            background: white;
+            color: #1C1917;
+            border: 1px solid #F0EDE6;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .btn-google:hover {
+            background: #F5F0E6;
+            transform: translateY(-2px);
+            border-color: #D4AF37;
+        }
+
+        .btn-google i {
+            font-size: 1.2rem;
+            color: #DB4437;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 20px 0;
+            color: #8A8A88;
+            font-size: 0.85rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #F0EDE6;
+        }
+
+        .divider::before {
+            margin-right: 15px;
+        }
+
+        .divider::after {
+            margin-left: 15px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #1C1917;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #D4AF37;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            border: 1px solid #F0EDE6;
+            border-radius: 16px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .input-wrapper input:focus {
+            outline: none;
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .btn-register {
+            width: 100%;
+            padding: 14px;
+            background: #1C1917;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            margin-bottom: 25px;
+        }
+
+        .btn-register:hover {
+            background: #D4AF37;
+            color: #1C1917;
+            transform: translateY(-2px);
+        }
+
+        .login-link {
+            text-align: center;
+            color: #8A8A88;
+        }
+
+        .login-link a {
+            color: #D4AF37;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .error-message {
+            color: #DC2626;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        .terms {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #8A8A88;
+            margin-top: 20px;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.6s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 480px) {
+            .register-card {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-card">
+            <div class="logo">
+                <i class="fas fa-search-location"></i>
+                <h1>EchoFind</h1>
+            </div>
+            <div class="register-header">
+                <h2>Create Account</h2>
+                <p>Join our community today</p>
+            </div>
+            
+            <!-- Google Sign-Up Button -->
+            <button id="googleRegisterBtn" class="btn-google">
+                <i class="fab fa-google"></i>
+                Continue with Google
+            </button>
+            
+            <div class="divider">or sign up with email</div>
+            
+            <form id="registerForm">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="regName" placeholder="Enter your full name" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="regEmail" placeholder="Enter your email" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="regPassword" placeholder="Create a password" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Confirm Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-check-circle"></i>
+                        <input type="password" id="regConfirmPassword" placeholder="Confirm your password" required>
+                    </div>
+                </div>
+                <div id="errorMessage" class="error-message"></div>
+                <button type="submit" class="btn-register" id="registerBtn">Create Account</button>
+            </form>
+            <div class="login-link">
+                Already have an account? <a href="login.html">Sign In</a>
+            </div>
+            <div class="terms">
+                By signing up, you agree to our Terms of Service and Privacy Policy
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { 
+            auth, 
+            createUserWithEmailAndPassword, 
+            updateProfile,
+            signInWithPopup,
+            signInWithRedirect,
+            getRedirectResult,
+            googleProvider,
+            db,
+            collection,
+            addDoc,
+            query,
+            where,
+            getDocs,
+            serverTimestamp
+        } from './js/firebase-config.js';
+        
+        // Helper function to create user document in Firestore
+        async function createUserDocument(user, additionalData = {}) {
+            try {
+                // Check if user already exists
+                const usersRef = collection(db, "users");
+                const q = query(usersRef, where("uid", "==", user.uid));
+                const querySnapshot = await getDocs(q);
+                
+                if (!querySnapshot.empty) {
+                    // User already exists
+                    return;
+                }
+                
+                // Create new user document
+                await addDoc(collection(db, "users"), {
+                    uid: user.uid,
+                    name: user.displayName || additionalData.name || user.email.split('@')[0],
+                    email: user.email,
+                    phone: additionalData.phone || "",
+                    department: additionalData.department || "",
+                    campus: additionalData.campus || "",
+                    avatar: user.photoURL || null,
+                    itemsReported: 0,
+                    itemsRecovered: 0,
+                    helpScore: 0,
+                    createdAt: serverTimestamp(),
+                    updatedAt: serverTimestamp()
+                });
+            } catch (error) {
+                console.error("Error creating user document:", error);
+            }
+        }
+
+        // Google Sign-Up with Popup
+        async function handleGoogleSignUp() {
+            const registerBtn = document.getElementById('googleRegisterBtn');
+            const originalText = registerBtn.innerHTML;
+            
+            try {
+                // Show loading state
+                registerBtn.innerHTML = '<span class="loading-spinner"></span> Connecting...';
+                registerBtn.disabled = true;
+                
+                const result = await signInWithPopup(auth, googleProvider);
+                const user = result.user;
+                
+                // Create user document in Firestore
+                await createUserDocument(user);
+                
+                // Redirect to dashboard
+                window.location.href = 'dashboard.html';
+            } catch (error) {
+                console.error("Google Sign-Up Error:", error);
+                
+                if (error.code === 'auth/popup-blocked') {
+                    // Fallback to redirect method
+                    await signInWithRedirect(auth, googleProvider);
+                } else if (error.code === 'auth/account-exists-with-different-credential') {
+                    const errorDiv = document.getElementById('errorMessage');
+                    errorDiv.textContent = 'An account already exists with this email. Please sign in instead.';
+                } else {
+                    const errorDiv = document.getElementById('errorMessage');
+                    errorDiv.textContent = 'Google sign-up failed. Please try again.';
+                }
+            } finally {
+                registerBtn.innerHTML = originalText;
+                registerBtn.disabled = false;
+            }
+        }
+
+        // Email/Password Registration
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            const errorDiv = document.getElementById('errorMessage');
+            const registerBtn = document.getElementById('registerBtn');
+            const originalText = registerBtn.innerHTML;
+            
+            errorDiv.textContent = '';
+            
+            if (!name || !email || !password) {
+                errorDiv.textContent = 'Please fill all fields';
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                errorDiv.textContent = 'Passwords do not match';
+                return;
+            }
+            
+            if (password.length < 6) {
+                errorDiv.textContent = 'Password must be at least 6 characters';
+                return;
+            }
+            
+            try {
+                // Show loading state
+                registerBtn.innerHTML = '<span class="loading-spinner"></span> Creating account...';
+                registerBtn.disabled = true;
+                
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+                
+                // Update profile with display name
+                await updateProfile(user, { displayName: name });
+                
+                // Create user document in Firestore
+                await createUserDocument(user, { name: name });
+                
+                alert('Registration successful! Welcome to EchoFind!');
+                window.location.href = 'dashboard.html';
+            } catch (error) {
+                console.error('Registration error:', error);
+                switch (error.code) {
+                    case 'auth/email-already-in-use':
+                        errorDiv.textContent = 'Email already registered. Please login.';
+                        break;
+                    case 'auth/invalid-email':
+                        errorDiv.textContent = 'Invalid email address';
+                        break;
+                    case 'auth/weak-password':
+                        errorDiv.textContent = 'Password is too weak. Use at least 6 characters.';
+                        break;
+                    default:
+                        errorDiv.textContent = 'Registration failed. Please try again.';
+                }
+            } finally {
+                registerBtn.innerHTML = originalText;
+                registerBtn.disabled = false;
+            }
+        });
+        
+        // Attach Google Sign-Up event listener
+        document.getElementById('googleRegisterBtn').addEventListener('click', handleGoogleSignUp);
+        
+        // Check if coming from redirect
+        if (window.location.search.includes('redirect')) {
+            getRedirectResult(auth).then(async (result) => {
+                if (result) {
+                    await createUserDocument(result.user);
+                    window.location.href = 'dashboard.html';
+                }
+            }).catch((error) => {
+                console.error("Redirect sign-up error:", error);
+            });
+        }
+    </script>
+</body>
+</html>

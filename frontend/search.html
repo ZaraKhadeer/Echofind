@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Items - EchoFind</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F5F0E6;
+            color: #1C1917;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#D4D4D4 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .navbar {
+            background: white;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.03);
+            border-bottom: 1px solid #F0EDE6;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            font-family: 'Playfair Display', serif;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #1C1917;
+        }
+
+        .logo i {
+            font-size: 1.5rem;
+            color: #D4AF37;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #4A4A48;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a:hover {
+            color: #D4AF37;
+        }
+
+        .search-container {
+            max-width: 1300px;
+            margin: 40px auto;
+            padding: 20px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .filters-card {
+            background: white;
+            border-radius: 28px;
+            padding: 35px;
+            margin-bottom: 35px;
+            border: 1px solid #F0EDE6;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.02);
+        }
+
+        .filters-card h2 {
+            font-size: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            color: #1C1917;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .filter-input {
+            padding: 14px 16px;
+            border: 1px solid #F0EDE6;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .filter-input:focus {
+            outline: none;
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #1C1917;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #D4AF37;
+            color: #1C1917;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #F5F0E6;
+            color: #4A4A48;
+        }
+
+        .btn-secondary:hover {
+            background: #E8E4DC;
+            transform: translateY(-2px);
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .results-count {
+            color: #8A8A88;
+            font-size: 0.9rem;
+        }
+
+        .item-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 25px;
+        }
+
+        .item-card {
+            background: white;
+            border-radius: 24px;
+            padding: 25px;
+            transition: all 0.3s;
+            border: 1px solid #F0EDE6;
+        }
+
+        .item-card:hover {
+            transform: translateY(-5px);
+            border-color: #D4AF37;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .badge-lost {
+            background: #FEE2E2;
+            color: #DC2626;
+        }
+
+        .badge-found {
+            background: #F5F0E6;
+            color: #D4AF37;
+        }
+
+        .item-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .item-details p {
+            color: #8A8A88;
+            margin: 8px 0;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .item-details i {
+            width: 18px;
+            color: #D4AF37;
+        }
+
+        .contact-btn {
+            width: 100%;
+            margin-top: 18px;
+            padding: 10px;
+            background: #F5F0E6;
+            border: none;
+            border-radius: 50px;
+            color: #D4AF37;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .contact-btn:hover {
+            background: #D4AF37;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 70px;
+            background: white;
+            border-radius: 28px;
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 12px 20px;
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-search-location"></i> EchoFind
+        </div>
+        <ul class="nav-links">
+            <li><a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            <li><a href="report-item.html"><i class="fas fa-plus-circle"></i> Report Item</a></li>
+            <li><a href="search.html"><i class="fas fa-search"></i> Search</a></li>
+            <li><a href="messages.html"><i class="fas fa-envelope"></i> Messages</a></li>
+        </ul>
+    </nav>
+
+    <div class="search-container">
+        <div class="filters-card">
+            <h2><i class="fas fa-filter"></i> Search & Filter Items</h2>
+            <div class="filters-grid">
+                <input type="text" id="keyword" placeholder="Search by keyword..." class="filter-input">
+                <select id="categoryFilter" class="filter-input">
+                    <option value="">All Categories</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="books">Books</option>
+                    <option value="id-card">ID Card</option>
+                    <option value="accessories">Accessories</option>
+                    <option value="clothing">Clothing</option>
+                    <option value="other">Other</option>
+                </select>
+                <select id="typeFilter" class="filter-input">
+                    <option value="">All Types</option>
+                    <option value="lost">Lost</option>
+                    <option value="found">Found</option>
+                </select>
+                <input type="text" id="locationFilter" placeholder="Location..." class="filter-input">
+            </div>
+            <div class="filter-buttons">
+                <button id="searchBtn" class="btn btn-primary"><i class="fas fa-search"></i> Search</button>
+                <button id="resetBtn" class="btn btn-secondary"><i class="fas fa-undo"></i> Reset</button>
+            </div>
+        </div>
+
+        <div class="results-header">
+            <h2><i class="fas fa-list"></i> Search Results</h2>
+            <span class="results-count" id="resultsCount">0 items found</span>
+        </div>
+        <div id="searchResults" class="item-grid">
+            <div class="no-results">
+                <i class="fas fa-search" style="font-size: 3rem; color: #D4AF37; margin-bottom: 15px;"></i>
+                <p>Use the filters above to search for items</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchBtn = document.getElementById('searchBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            
+            if (searchBtn) searchBtn.addEventListener('click', performSearch);
+            if (resetBtn) resetBtn.addEventListener('click', resetFilters);
+            
+            performSearch();
+        });
+
+        function resetFilters() {
+            document.getElementById('keyword').value = '';
+            document.getElementById('categoryFilter').value = '';
+            document.getElementById('typeFilter').value = '';
+            document.getElementById('locationFilter').value = '';
+            performSearch();
+        }
+
+        function performSearch() {
+            const keyword = document.getElementById('keyword').value.toLowerCase().trim();
+            const category = document.getElementById('categoryFilter').value;
+            const type = document.getElementById('typeFilter').value;
+            const location = document.getElementById('locationFilter').value.toLowerCase().trim();
+
+            let items = JSON.parse(localStorage.getItem('reportedItems') || '[]');
+            
+            if (items.length === 0) {
+                items = [
+                    { title: 'MacBook Pro', type: 'lost', category: 'electronics', location: 'Library', date: '2024-03-25', description: 'Silver MacBook Pro with stickers' },
+                    { title: 'Student ID Card', type: 'lost', category: 'id-card', location: 'Cafeteria', date: '2024-03-24', description: 'Student ID card with name John Doe' },
+                    { title: 'Water Bottle', type: 'found', category: 'accessories', location: 'Gym', date: '2024-03-23', description: 'Blue Nalgene water bottle' }
+                ];
+            }
+
+            const filteredItems = items.filter(item => {
+                let match = true;
+                if (keyword && !item.title.toLowerCase().includes(keyword) && !item.description.toLowerCase().includes(keyword)) match = false;
+                if (category && item.category !== category) match = false;
+                if (type && item.type !== type) match = false;
+                if (location && !item.location.toLowerCase().includes(location)) match = false;
+                return match;
+            });
+
+            displayResults(filteredItems);
+        }
+
+        function displayResults(items) {
+            const container = document.getElementById('searchResults');
+            const countSpan = document.getElementById('resultsCount');
+            
+            countSpan.textContent = `${items.length} item${items.length !== 1 ? 's' : ''} found`;
+            
+            if (items.length === 0) {
+                container.innerHTML = '<div class="no-results"><i class="fas fa-search" style="font-size: 3rem; color: #D4AF37; margin-bottom: 15px;"></i><p>No items found matching your criteria.</p></div>';
+                return;
+            }
+            
+            container.innerHTML = items.map(item => `
+                <div class="item-card">
+                    <span class="badge ${item.type === 'lost' ? 'badge-lost' : 'badge-found'}">
+                        ${item.type === 'lost' ? 'LOST' : 'FOUND'}
+                    </span>
+                    <h3>${escapeHtml(item.title)}</h3>
+                    <div class="item-details">
+                        <p><i class="fas fa-list"></i> ${item.category}</p>
+                        <p><i class="fas fa-map-marker-alt"></i> ${escapeHtml(item.location)}</p>
+                        <p><i class="fas fa-calendar"></i> ${item.date}</p>
+                        <p><i class="fas fa-align-left"></i> ${escapeHtml(item.description.substring(0, 80))}${item.description.length > 80 ? '...' : ''}</p>
+                    </div>
+                    <button class="contact-btn" onclick="alert('Contact the reporter')">
+                        <i class="fas fa-envelope"></i> Contact
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Items - EchoFind</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F5F5F0;
+            color: #2C2C2C;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(107, 142, 78, 0.15);
+            animation: slideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #1B4D1B;
+        }
+
+        .logo i {
+            font-size: 1.5rem;
+            color: #6B8E4E;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #4A4A4A;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a:hover {
+            color: #1B4D1B;
+        }
+
+        .my-items-container {
+            max-width: 1300px;
+            margin: 50px auto;
+            padding: 20px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .tab {
+            padding: 12px 30px;
+            background: white;
+            border: 1px solid rgba(107, 142, 78, 0.15);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: #1B4D1B;
+            color: white;
+            border-color: #1B4D1B;
+        }
+
+        .tab:hover:not(.active) {
+            border-color: #6B8E4E;
+            transform: translateY(-2px);
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 25px;
+        }
+
+        .item-card {
+            background: white;
+            border-radius: 24px;
+            padding: 25px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(107, 142, 78, 0.1);
+        }
+
+        .item-card:hover {
+            transform: translateY(-5px);
+            border-color: #6B8E4E;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.08);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .badge-lost {
+            background: rgba(200, 60, 50, 0.12);
+            color: #c62828;
+        }
+
+        .badge-found {
+            background: rgba(107, 142, 78, 0.12);
+            color: #1B4D1B;
+        }
+
+        .badge-resolved {
+            background: rgba(107, 142, 78, 0.12);
+            color: #1B4D1B;
+        }
+
+        .item-status {
+            font-size: 0.8rem;
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(107, 142, 78, 0.1);
+        }
+
+        .delete-btn {
+            margin-top: 12px;
+            padding: 10px;
+            background: rgba(200, 60, 50, 0.1);
+            color: #c62828;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #c62828;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 12px 20px;
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-search-location"></i> EchoFind
+        </div>
+        <ul class="nav-links">
+            <li><a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            <li><a href="report-item.html"><i class="fas fa-plus-circle"></i> Report Item</a></li>
+            <li><a href="search.html"><i class="fas fa-search"></i> Search</a></li>
+            <li><a href="my-items.html"><i class="fas fa-box"></i> My Items</a></li>
+        </ul>
+    </nav>
+
+    <div class="my-items-container">
+        <div class="tabs">
+            <button class="tab active" onclick="filterItems('all')">All Items</button>
+            <button class="tab" onclick="filterItems('lost')">Lost Items</button>
+            <button class="tab" onclick="filterItems('found')">Found Items</button>
+        </div>
+
+        <div id="itemsGrid" class="items-grid"></div>
+    </div>
+
+    <script>
+        let allItems = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            allItems = JSON.parse(localStorage.getItem('reportedItems') || '[]');
+            if (allItems.length === 0) {
+                allItems = [
+                    { id: 1, title: 'MacBook Pro', type: 'lost', location: 'Library', date: '2024-03-25', status: 'active' },
+                    { id: 2, title: 'Student ID Card', type: 'lost', location: 'Cafeteria', date: '2024-03-24', status: 'resolved' },
+                    { id: 3, title: 'Water Bottle', type: 'found', location: 'Gym', date: '2024-03-23', status: 'active' }
+                ];
+                localStorage.setItem('reportedItems', JSON.stringify(allItems));
+            }
+            displayItems(allItems);
+        });
+
+        function filterItems(type) {
+            const buttons = document.querySelectorAll('.tab');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (type === 'all') {
+                displayItems(allItems);
+            } else {
+                const filtered = allItems.filter(item => item.type === type);
+                displayItems(filtered);
+            }
+        }
+
+        function displayItems(items) {
+            const container = document.getElementById('itemsGrid');
+            
+            if (items.length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 80px; background: white; border-radius: 28px;"><i class="fas fa-box-open" style="font-size: 3rem; color: #A8D5BA;"></i><p style="margin-top: 15px;">No items found</p><a href="report-item.html" style="color: #6B8E4E; text-decoration: none;">Report your first item →</a></div>';
+                return;
+            }
+            
+            container.innerHTML = items.map(item => `
+                <div class="item-card">
+                    <span class="badge ${item.type === 'lost' ? 'badge-lost' : 'badge-found'}">
+                        ${item.type === 'lost' ? 'LOST' : 'FOUND'}
+                    </span>
+                    <h3>${escapeHtml(item.title)}</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> ${escapeHtml(item.location)}</p>
+                    <p><i class="fas fa-calendar"></i> ${item.date}</p>
+                    <div class="item-status">
+                        Status: ${item.status === 'resolved' ? '✓ Resolved' : '● Active'}
+                    </div>
+                    <button class="delete-btn" onclick="deleteItem(${item.id})">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function deleteItem(id) {
+            if (confirm('Are you sure you want to delete this item?')) {
+                allItems = allItems.filter(item => item.id !== id);
+                localStorage.setItem('reportedItems', JSON.stringify(allItems));
+                displayItems(allItems);
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

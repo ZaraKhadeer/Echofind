@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Item - EchoFind</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F5F0E6;
+            color: #1C1917;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#D4D4D4 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .navbar {
+            background: white;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.03);
+            border-bottom: 1px solid #F0EDE6;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            font-family: 'Playfair Display', serif;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #1C1917;
+        }
+
+        .logo i {
+            font-size: 1.5rem;
+            color: #D4AF37;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #4A4A48;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a:hover {
+            color: #D4AF37;
+        }
+
+        .form-container {
+            max-width: 750px;
+            margin: 50px auto;
+            padding: 20px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 28px;
+            padding: 45px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.04);
+            border: 1px solid #F0EDE6;
+        }
+
+        .form-card h2 {
+            font-size: 1.8rem;
+            font-family: 'Playfair Display', serif;
+            color: #1C1917;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .form-card h2 i {
+            color: #D4AF37;
+        }
+
+        .form-subtitle {
+            color: #8A8A88;
+            margin-bottom: 35px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #F0EDE6;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1C1917;
+        }
+
+        .form-group label i {
+            color: #D4AF37;
+            margin-right: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #F0EDE6;
+            border-radius: 16px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 6px;
+            color: #8A8A88;
+            font-size: 0.75rem;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: #1C1917;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background: #D4AF37;
+            color: #1C1917;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 12px 20px;
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .form-card {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-search-location"></i> EchoFind
+        </div>
+        <ul class="nav-links">
+            <li><a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            <li><a href="report-item.html"><i class="fas fa-plus-circle"></i> Report Item</a></li>
+            <li><a href="search.html"><i class="fas fa-search"></i> Search</a></li>
+            <li><a href="messages.html"><i class="fas fa-envelope"></i> Messages</a></li>
+        </ul>
+    </nav>
+
+    <div class="form-container">
+        <div class="form-card">
+            <h2><i class="fas fa-edit"></i> Report an Item</h2>
+            <p class="form-subtitle">Help reunite someone with their belongings</p>
+            
+            <form id="reportForm">
+                <div class="form-group">
+                    <label><i class="fas fa-tag"></i> Item Type *</label>
+                    <select id="itemType" required>
+                        <option value="lost">Lost</option>
+                        <option value="found">Found</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-heading"></i> Title *</label>
+                    <input type="text" id="title" placeholder="e.g., Blue Water Bottle, MacBook Pro" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-align-left"></i> Description *</label>
+                    <textarea id="description" rows="4" placeholder="Describe the item in detail (color, brand, distinctive features)..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-list"></i> Category *</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="books">Books</option>
+                        <option value="id-card">ID Card</option>
+                        <option value="accessories">Accessories</option>
+                        <option value="clothing">Clothing</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Location *</label>
+                    <input type="text" id="location" placeholder="e.g., Library, Cafeteria, Building A" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-calendar"></i> Date *</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-image"></i> Image (Optional)</label>
+                    <input type="file" id="image" accept="image/*">
+                    <small>Upload a photo to help identify the item</small>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-paper-plane"></i> Submit Report
+                </button>
+            </form>
+            <div id="formMessage" style="margin-top: 20px; text-align: center;"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.getElementById('date');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.value = today;
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const itemType = urlParams.get('type');
+            if (itemType && (itemType === 'lost' || itemType === 'found')) {
+                document.getElementById('itemType').value = itemType;
+            }
+
+            document.getElementById('reportForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const itemData = {
+                    id: Date.now(),
+                    type: document.getElementById('itemType').value,
+                    title: document.getElementById('title').value.trim(),
+                    description: document.getElementById('description').value.trim(),
+                    category: document.getElementById('category').value,
+                    location: document.getElementById('location').value.trim(),
+                    date: document.getElementById('date').value,
+                    reportedAt: new Date().toISOString()
+                };
+
+                if (!itemData.title || !itemData.description || !itemData.category || !itemData.location || !itemData.date) {
+                    document.getElementById('formMessage').innerHTML = '<p style="color: #DC2626;">Please fill all required fields.</p>';
+                    return;
+                }
+
+                let items = JSON.parse(localStorage.getItem('reportedItems') || '[]');
+                items.push(itemData);
+                localStorage.setItem('reportedItems', JSON.stringify(items));
+
+                document.getElementById('formMessage').innerHTML = '<p style="color: #D4AF37;">✓ Item reported successfully! Redirecting...</p>';
+                
+                setTimeout(function() {
+                    window.location.href = 'dashboard.html';
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
