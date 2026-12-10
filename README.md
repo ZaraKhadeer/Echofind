@@ -149,29 +149,6 @@ Open the website in your browser:
 ```text
 http://localhost:8000
 ```
-
----
-
-## Screenshots
-
-Screenshots of the application can be added below to demonstrate the user interface.
-
-### Landing Page
-
-![EchoFind Landing Page](screenshots/landing-page.png)
-
-### Dashboard
-
-![EchoFind Dashboard](screenshots/dashboard.png)
-
-### Search Page
-
-![EchoFind Search Page](screenshots/search.png)
-
-### Report Item Page
-
-![EchoFind Report Item](screenshots/report-item.png)
-
 ---
 
 ## Future Improvements
